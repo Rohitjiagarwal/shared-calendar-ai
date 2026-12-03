@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "shared-calendar-user-a": {
+      "command": "python",
+      "args": ["/ABS/PATH/TO/assignment/mcp/stdio_bridge.py"],
+      "env": {
+        "BACKEND_URL": "https://your-backend.vercel.app",
+        "BACKEND_API_KEY": "your-backend-api-key",
+        "MCP_USER_EMAIL": "usera@gmail.com",
+        "DEFAULT_TIMEZONE": "Asia/Kolkata"
+      }
+    }
+  }
+}
