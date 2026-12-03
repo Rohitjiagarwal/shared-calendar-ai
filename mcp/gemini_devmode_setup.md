@@ -16,9 +16,9 @@
    - **Name:** `Shared Calendar (User A)`
    - **MCP Server URL:**
      - If configuring Bearer Header in the Authentication tab:
-       `https://<YOUR-BACKEND-DOMAIN>.vercel.app/mcp` with header `Authorization: Bearer <MCP_TOKEN_USER_A>`
+       `https://shared-calendar-api-kappa.vercel.app/mcp` with header `Authorization: Bearer <MCP_TOKEN_USER_A>`
      - If connecting without custom header inputs:
-       `https://<YOUR-BACKEND-DOMAIN>.vercel.app/u/<MCP_TOKEN_USER_A>/mcp`
+       `https://shared-calendar-api-kappa.vercel.app/u/<MCP_TOKEN_USER_A>/mcp`
 4. Save and verify in the **Tool schemas** tab that all 6 tools appear:
    - `get_calendar_context`
    - `list_calendar_events`

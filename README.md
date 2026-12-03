@@ -1,5 +1,9 @@
 # Shared Google Calendar System — Real-Time Conflict Detection & Gemini MCP
 
+> **Live Frontend (Vercel):** https://shared-calendar-web-peach.vercel.app  
+> **Live Backend & MCP API (Vercel):** https://shared-calendar-api-kappa.vercel.app  
+> **Health Check:** https://shared-calendar-api-kappa.vercel.app/health
+
 A production-ready **Multi-User Shared Google Calendar** system featuring:
 - **FastAPI + Firebase Firestore Backend** synchronized two-way with Google Calendar API (`GET /events`, `POST /events`, `PATCH /events/{id}`, `DELETE /events/{id}`), enforcing timezone-aware conflict detection and computing smart working-hour alternative slots.
 - **Remote Stateless Streamable HTTP MCP Server + `SKILL.md`** designed for **Google Gemini Web (`gemini.google.com/devmode`)** (plus `stdio` bridge support for Claude Desktop), enabling voice-driven event scheduling, rescheduling, cancellation, and conversational conflict resolution across multiple users.
@@ -108,11 +112,11 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Connecting to Google Gemini (`gemini.google.com/devmode`)
 
-1. Ensure your backend is deployed over HTTPS (e.g., `https://<your-backend>.vercel.app`).
+1. Ensure your backend is deployed over HTTPS (`https://shared-calendar-api-kappa.vercel.app`).
 2. Open [gemini.google.com/devmode](https://gemini.google.com/devmode) as **User A** (and in a second Chrome profile as **User B**).
 3. Click **+ Create new** and enter your user-scoped Streamable HTTP MCP URL:
-   - With Bearer Header support: `https://<your-backend>.vercel.app/mcp` (`Authorization: Bearer <MCP_TOKEN_USER_A>`)
-   - Or via User-Scoped Key URL: `https://<your-backend>.vercel.app/u/<MCP_TOKEN_USER_A>/mcp` (for User A) and `/u/<MCP_TOKEN_USER_B>/mcp` (for User B).
+   - With Bearer Header support: `https://shared-calendar-api-kappa.vercel.app/mcp` (`Authorization: Bearer <MCP_TOKEN_USER_A>`)
+   - Or via User-Scoped Key URL: `https://shared-calendar-api-kappa.vercel.app/u/<MCP_TOKEN_USER_A>/mcp` (for User A) and `/u/<MCP_TOKEN_USER_B>/mcp` (for User B).
 4. Load `.agents/skills/shared-calendar/SKILL.md` as your skill/instructions context and test voice commands:
    - *"Schedule a 1-hour architecture review tomorrow at 2:30 PM IST."*
    - *"Move my architecture review to 4:30 PM."*
