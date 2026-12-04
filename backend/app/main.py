@@ -128,6 +128,23 @@ def create_app() -> FastAPI:
             content=exc.response.model_dump(),
         )
 
+    @application.get("/")
+    def root():
+        return {
+            "service": "Shared Google Calendar AI Backend & MCP Server",
+            "status": "ok",
+            "docs": "/docs",
+            "health": "/health",
+            "endpoints": [
+                "/health",
+                "/events",
+                "/events/check-conflict",
+                "/conflicts",
+                "/auth/status",
+                "/mcp",
+            ],
+        }
+
     @application.get("/health")
     def health_check(
         cfg: Settings = Depends(get_settings),
