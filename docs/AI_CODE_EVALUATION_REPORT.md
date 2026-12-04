@@ -20,6 +20,7 @@
 | 5 | **Google Calendar All-Day Events (`date` vs `dateTime`)** | Google Calendar returns `start.date` (`YYYY-MM-DD`) instead of `start.dateTime` for all-day entries. | Added explicit all-day date parsing in `parse_event_bounds()` and `CalendarGrid.tsx` so all-day events block properly without throwing ISO parsing errors. |
 | 6 | **Back-to-Back Boundaries & `PATCH` Self-Conflicts** | Rescheduling an event by 30 minutes overlaps its own previous slot, and adjacent meetings (`14:00–15:00` vs `15:00–16:00`) must not conflict. | Enforced strict half-open UTC overlap (`a_start < b_end and b_start < a_end`) and passed `exclude_event_id` during `PATCH /events/{id}`. |
 | 7 | **Natural-Language Voice Edits Without Event IDs** | Voice commands like *"Move my architecture review to 4:30 PM"* do not include Google Calendar's opaque `event_id`. | Enhanced `edit_calendar_event` and `remove_calendar_event` MCP tools to support `title_query` + `target_date` resolution and automatically preserve original duration when `new_end_time` is omitted. |
+| 8 | **Gemini Developer Mode `HEAD` URL Probe `405` Error** | Gemini's *"Connect to an MCP server"* dialog sends a `HEAD` request to validate the endpoint URL; Starlette's default MCP route returned `405 Method Not Allowed`. | Added `HEAD` and non-SSE `GET` probe responses (`200 OK`) plus `OPTIONS` CORS pass-through inside `mcp_auth_middleware` while preserving Streamable HTTP `POST`/`SSE` behavior. |
 
 ---
 

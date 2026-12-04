@@ -331,6 +331,13 @@ def test_mcp_auth_middleware_rejects_unauthorized(client):
     bad_url = tc.post("/u/wrong-token/mcp", json={"jsonrpc": "2.0", "id": 1, "method": "tools/list"})
     assert bad_url.status_code == 401
 
+    # Valid HEAD & non-SSE GET probes (used by Gemini Developer Mode URL verification) return 200
+    head_ok = tc.head("/u/test-mcp-user-a/mcp")
+    assert head_ok.status_code == 200
+    get_ok = tc.get("/u/test-mcp-user-a/mcp", headers={"Accept": "application/json"})
+    assert get_ok.status_code == 200
+    assert get_ok.json()["transport"] == "streamable-http"
+
 
 def test_mcp_streamable_http_tools_and_conflict_flow(client):
     tc, _ = client

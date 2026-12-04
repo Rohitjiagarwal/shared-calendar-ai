@@ -68,6 +68,9 @@ def create_app() -> FastAPI:
         """Enforce environment-configured Bearer / user-scoped API key auth on MCP endpoints."""
         path = request.url.path
         if path.startswith("/mcp") or path.startswith("/u/"):
+            if request.method == "OPTIONS":
+                return await call_next(request)
+
             cfg = get_settings()
             token: Optional[str] = None
 
@@ -89,6 +92,25 @@ def create_app() -> FastAPI:
                     status_code=status.HTTP_401_UNAUTHORIZED,
                     content={"detail": "Unauthorized MCP request. Provide a valid Bearer token or user-scoped key."},
                 )
+
+            # Respond cleanly to URL-verification HEAD / non-SSE GET probes (e.g. Gemini Developer Mode)
+            if request.method == "HEAD":
+                return JSONResponse(
+                    status_code=status.HTTP_200_OK,
+                    content={"status": "ok", "protocol": "mcp", "transport": "streamable-http"},
+                )
+            if request.method == "GET":
+                accept = request.headers.get("accept", "")
+                if "text/event-stream" not in accept.lower():
+                    return JSONResponse(
+                        status_code=status.HTTP_200_OK,
+                        content={
+                            "status": "ok",
+                            "protocol": "mcp",
+                            "transport": "streamable-http",
+                            "server": "Shared Google Calendar AI",
+                        },
+                    )
 
             actor_email = cfg.resolve_mcp_token_user(token)
             ctx_token = current_mcp_actor_email.set(actor_email)
