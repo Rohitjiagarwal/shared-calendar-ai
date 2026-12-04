@@ -65,15 +65,15 @@ export function CalendarGrid({
     nowParts.totalMinutes >= START_HOUR * 60 && nowParts.totalMinutes <= END_HOUR * 60;
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
+    <div className="overflow-hidden rounded-2xl border border-slate-300 bg-white shadow-xs">
       {/* Column Day Headers */}
       <div
-        className="grid border-b border-slate-200 bg-slate-50/80"
+        className="grid border-b border-slate-300 bg-slate-100/80"
         style={{
           gridTemplateColumns: `68px repeat(${dates.length}, minmax(110px, 1fr))`,
         }}
       >
-        <div className="border-r border-slate-200 px-2 py-3 text-center text-[11px] font-medium text-slate-400">
+        <div className="border-r border-slate-300 px-2 py-3 text-center text-[11px] font-semibold text-slate-600">
           {timezone.split("/").pop()?.replace("_", " ")}
         </div>
         {dates.map((dateKey) => {
@@ -82,8 +82,8 @@ export function CalendarGrid({
           return (
             <div
               key={dateKey}
-              className={`border-r border-slate-200 px-2 py-2.5 text-center last:border-r-0 ${
-                isToday ? "bg-indigo-50/50" : ""
+              className={`border-r border-slate-300 px-2 py-2.5 text-center last:border-r-0 ${
+                isToday ? "bg-indigo-50/70" : ""
               }`}
             >
               <div
@@ -108,12 +108,12 @@ export function CalendarGrid({
       {/* All-day row (if any all-day events exist in view) */}
       {dates.some((d) => eventsByDate[d]?.some((e) => e.is_all_day)) && (
         <div
-          className="grid border-b border-slate-200 bg-slate-50/40"
+          className="grid border-b border-slate-300 bg-slate-50/60"
           style={{
             gridTemplateColumns: `68px repeat(${dates.length}, minmax(110px, 1fr))`,
           }}
         >
-          <div className="border-r border-slate-200 px-2 py-2 text-right text-[10px] font-medium text-slate-400">
+          <div className="border-r border-slate-300 px-2 py-2 text-right text-[10px] font-semibold text-slate-600">
             All day
           </div>
           {dates.map((dateKey) => {
@@ -121,7 +121,7 @@ export function CalendarGrid({
             return (
               <div
                 key={dateKey}
-                className="flex flex-col gap-1 border-r border-slate-200 p-1 last:border-r-0"
+                className="flex flex-col gap-1 border-r border-slate-300 p-1 last:border-r-0"
               >
                 {allDayEvents.map((ev) => {
                   const style = getUserVisualStyle(ev.creator_email);
@@ -152,14 +152,14 @@ export function CalendarGrid({
           }}
         >
           {/* Left Time Axis */}
-          <div className="border-r border-slate-200 bg-slate-50/40">
+          <div className="border-r border-slate-300 bg-slate-50/70">
             {hours.map((hour) => (
               <div
                 key={hour}
                 style={{ height: `${HOUR_HEIGHT}px` }}
-                className="relative border-b border-slate-100 pr-2 text-right"
+                className="relative border-b border-slate-300 pr-2 text-right"
               >
-                <span className="-top-2 relative text-[11px] font-medium text-slate-400">
+                <span className="-top-2 relative text-[11px] font-semibold text-slate-600">
                   {formatHourLabel(hour)}
                 </span>
               </div>
@@ -174,7 +174,7 @@ export function CalendarGrid({
             return (
               <div
                 key={dateKey}
-                className="relative border-r border-slate-200 last:border-r-0"
+                className="relative border-r border-slate-300 last:border-r-0"
               >
                 {/* Hour Slot Cells */}
                 {hours.map((hour) => {
@@ -185,8 +185,8 @@ export function CalendarGrid({
                       type="button"
                       onClick={() => onSelectSlot(dateKey, hour)}
                       style={{ height: `${HOUR_HEIGHT}px` }}
-                      className={`block w-full border-b border-slate-100 text-left transition hover:bg-indigo-50/40 ${
-                        outsideWorkHours ? "bg-slate-50/60" : "bg-white"
+                      className={`block w-full border-b border-slate-300 text-left transition hover:bg-indigo-50/50 ${
+                        outsideWorkHours ? "bg-slate-100/75" : "bg-white"
                       }`}
                       title={`Click to schedule at ${formatHourLabel(hour)}`}
                     />
