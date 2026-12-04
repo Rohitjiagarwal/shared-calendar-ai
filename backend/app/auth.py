@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+from datetime import datetime, timezone
 from typing import Optional
 
 from fastapi import Header, HTTPException, status
@@ -55,6 +56,12 @@ def build_google_credentials(
     store: FirestoreStore,
 ) -> Credentials:
     """Construct Google OAuth Credentials and auto-refresh if expired."""
+    expiry_dt: Optional[datetime] = None
+    expires_at = token_record.get("expires_at")
+    if isinstance(expires_at, (int, float)) and expires_at > 0:
+        # google.oauth2.credentials.Credentials expects a naive UTC datetime for expiry
+        expiry_dt = datetime.fromtimestamp(expires_at, tz=timezone.utc).replace(tzinfo=None)
+
     creds = Credentials(
         token=token_record.get("access_token"),
         refresh_token=token_record.get("refresh_token"),
@@ -62,6 +69,7 @@ def build_google_credentials(
         client_id=settings.google_client_id,
         client_secret=settings.google_client_secret,
         scopes=GOOGLE_SCOPES,
+        expiry=expiry_dt,
     )
 
     if (not creds.valid or creds.expired) and creds.refresh_token:
@@ -72,7 +80,11 @@ def build_google_credentials(
                     "email": token_record["email"],
                     "access_token": creds.token,
                     "refresh_token": creds.refresh_token,
-                    "expires_at": int(creds.expiry.timestamp()) if creds.expiry else None,
+                    "expires_at": (
+                        int(creds.expiry.replace(tzinfo=timezone.utc).timestamp())
+                        if creds.expiry
+                        else None
+                    ),
                 }
             )
         except Exception as exc:
